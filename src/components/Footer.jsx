@@ -1,39 +1,72 @@
 import React from 'react';
-import { FaGithub, FaTwitter } from 'react-icons/fa';
-import { AiFillMediumCircle, AiFillLinkedin } from 'react-icons/ai';
-import { FaHashnode } from "react-icons/fa6";
-
-import { FiMail } from 'react-icons/fi';
-
+import { ArrowUp, Github, Linkedin, Twitter, BookOpen } from 'lucide-react';
+import { PERSONAL_INFO } from '../constants';
+import { playClickSound } from '../utils/sound';
 
 const Footer = () => {
-	const year = new Date().getFullYear();
+  const scrollToTop = () => {
+    playClickSound();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-	return (
-		<div className='bg-slate-900 p-4 bottom-0 left-0 right-0' style={{ cursor: 'default' }}>
-			<div className='flex justify-between flex-wrap gap-4'>
-				<p className='text-white text-center w-full sm:w-auto font-light'>© {year} Dadapeer. All rights reserved.</p>
-				<div className='text-white flex justify-around sm:w-[250px] w-full'>
-					
-					<a href="mailto:shaikdadapeer4488@gmail.com" className='transition ease-in-out duration-300 rounded-md hover:scale-110 cursor-pointer hover:-translate-y-1' style={{ cursor: 'pointer' }}>
-						<FiMail className='text-xl' />
-					</a>
-					<a href="https://x.com/Dadu_Dev_" target='_blank' className='transition ease-in-out duration-300 rounded-md hover:scale-110 cursor-pointer hover:-translate-y-1' style={{ cursor: 'pointer' }}>
-						<FaTwitter className='text-xl' />
-					</a>
-					<a href="https://www.linkedin.com/in/dadapeer-shaik-762919273/" target='_blank' className='transition ease-in-out duration-300 rounded-md hover:scale-110 cursor-pointer hover:-translate-y-1' style={{ cursor: 'pointer' }}>
-						<AiFillLinkedin className='text-xl' />
-					</a>
-					<a href="https://github.com/DaduDev" target='_blank' className='transition ease-in-out duration-300 rounded-md hover:scale-110 cursor-pointer hover:-translate-y-1' style={{ cursor: 'pointer' }} >
-						<FaGithub className='text-xl' />
-					</a>
-					<a href="https://dadudev.hashnode.dev/" target='_blank' className='transition ease-in-out duration-300 rounded-md hover:scale-110 cursor-pointer hover:-translate-y-1' style={{ cursor: 'pointer' }}>
-						<FaHashnode className='text-xl' />
-					</a>
-				</div>
-			</div>
-		</div>
-	);
-}
+  return (
+    <footer className="border-t border-zinc-800/80 py-10 px-4 sm:px-6">
+      <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
+        <div className="flex items-center gap-2">
+          <span className="text-zinc-400 font-medium">{PERSONAL_INFO.name}</span>
+          <span>•</span>
+          <span>Capgemini SE</span>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <a
+            href={PERSONAL_INFO.socials.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className="hover:text-zinc-300 transition-colors"
+          >
+            <Github size={15} />
+          </a>
+          <a
+            href={PERSONAL_INFO.socials.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="hover:text-zinc-300 transition-colors"
+          >
+            <Linkedin size={15} />
+          </a>
+          <a
+            href={PERSONAL_INFO.socials.twitter}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Twitter / X"
+            className="hover:text-zinc-300 transition-colors"
+          >
+            <Twitter size={15} />
+          </a>
+          <a
+            href={PERSONAL_INFO.socials.blog}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Hashnode Tech Blog"
+            className="hover:text-zinc-300 transition-colors"
+          >
+            <BookOpen size={15} />
+          </a>
+
+          <button
+            onClick={scrollToTop}
+            aria-label="Scroll to top"
+            className="hover:text-zinc-300 transition-colors ml-2 p-1"
+          >
+            <ArrowUp size={15} />
+          </button>
+        </div>
+      </div>
+    </footer>
+  );
+};
 
 export default Footer;
