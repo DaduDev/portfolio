@@ -1,59 +1,63 @@
 import React from 'react';
-import { MapPin, Mail, GraduationCap, BookOpen, ExternalLink } from 'lucide-react';
+import { MapPin, Mail, GraduationCap, BookOpen, ArrowUpRight } from 'lucide-react';
 import { PERSONAL_INFO } from '../constants';
+import SectionHeader from './SectionHeader';
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-24 px-4 sm:px-6 max-w-4xl mx-auto">
-      {/* Section Header */}
-      <div className="mb-12">
-        <span className="text-xs font-mono text-zinc-500 uppercase tracking-wider block mb-2">
-          01 / About
-        </span>
-        <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-          Background &amp; Philosophy
-        </h2>
-      </div>
+    <section id="about" className="py-16 sm:py-20 px-5 sm:px-10">
+      <SectionHeader
+        index="01"
+        label="About"
+        title="Engineering Focus & Background"
+      />
 
-      <div className="space-y-6 text-zinc-300 text-sm sm:text-base leading-relaxed">
+      <div className="space-y-4 text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
         <p>
-          I am a Software Engineer at <span className="text-white font-medium">Capgemini</span> based in Bangalore, India. My core focus centers on designing distributed enterprise platforms using <span className="text-white font-medium">.NET Core</span>, decoupling complex business logic into independent microservices, and implementing asynchronous messaging via <span className="text-white font-medium">RabbitMQ</span> and <span className="text-white font-medium">gRPC</span>.
+          I am a Software Engineer at <span className="text-zinc-950 dark:text-white font-medium">Capgemini</span> in Bangalore, working on legacy-to-Siemens Teamcenter data migrations and technical documentation rendering pipelines for a global aerospace client—troubleshooting file-level ingestion failures and debugging custom Java processing workflows.
         </p>
-
         <p>
-          Prior to Capgemini, I completed training at <span className="text-white font-medium">Cognizant</span> where I gained practical experience with IT Service Management architectures and earned the <span className="text-white font-medium">ServiceNow Certified System Administrator (CSA)</span> credential. I graduated in May 2025 with an <span className="text-white font-medium">8.3 GPA</span> in Computer Science &amp; Engineering and Business Systems from Rajeev Gandhi Memorial College of Engineering &amp; Technology.
-        </p>
-
-        <p>
-          Alongside backend architecture, I develop full-stack applications with <span className="text-white font-medium">React, Next.js, and AngularJS</span>, author technical articles on <a href={PERSONAL_INFO.socials.blog} target="_blank" rel="noreferrer" className="text-white hover:underline underline-offset-4 inline-flex items-center gap-0.5">Hashnode <ExternalLink size={12} /></a>, and conduct machine learning research—having co-authored a peer-reviewed publication in <span className="text-zinc-200 italic">Power System Technology</span> on hybrid prescription recommendation systems.
+          Outside of enterprise delivery, I design and benchmark <span className="text-zinc-950 dark:text-white font-medium">deterministic AI systems</span>: async MCP execution control planes with FastAPI, PostgreSQL idempotency leases, single-roundtrip Redis Lua circuit breakers, and multi-agent Google ADK / A2A pipelines backed by DuckDB and OpenTelemetry.
         </p>
       </div>
 
-      {/* Quick Facts */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-10 pt-10 border-t border-zinc-800 text-xs sm:text-sm font-mono text-zinc-400">
-        <div className="p-3.5 rounded-xl bg-zinc-900/40 border border-white/[0.06] flex items-center gap-2.5">
-          <MapPin size={15} className="text-zinc-400 shrink-0" />
+      {/* Modular Bento Metadata */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-8">
+        <div className="p-4 rounded-xl border border-zinc-200/80 dark:border-white/[0.07] bg-white/60 dark:bg-white/[0.02] flex items-center gap-3 text-xs font-mono text-zinc-600 dark:text-zinc-400">
+          <MapPin size={15} className="text-sky-500 shrink-0" />
           <span>{PERSONAL_INFO.location}</span>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-zinc-900/40 border border-white/[0.06] flex items-center gap-2.5">
-          <Mail size={15} className="text-zinc-400 shrink-0" />
-          <a href={`mailto:${PERSONAL_INFO.email}`} className="truncate hover:text-white transition-colors">
-            {PERSONAL_INFO.email}
-          </a>
+        <a
+          href={`mailto:${PERSONAL_INFO.email}`}
+          className="p-4 rounded-xl border border-zinc-200/80 dark:border-white/[0.07] bg-white/60 dark:bg-white/[0.02] hover:border-sky-500/40 flex items-center justify-between gap-3 text-xs font-mono text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
+        >
+          <span className="flex items-center gap-3 truncate">
+            <Mail size={15} className="text-sky-500 shrink-0" />
+            <span className="truncate">{PERSONAL_INFO.email}</span>
+          </span>
+          <ArrowUpRight size={13} className="shrink-0 opacity-60" />
+        </a>
+
+        <div className="p-4 rounded-xl border border-zinc-200/80 dark:border-white/[0.07] bg-white/60 dark:bg-white/[0.02] flex items-center gap-3 text-xs font-mono text-zinc-600 dark:text-zinc-400">
+          <GraduationCap size={15} className="text-sky-500 shrink-0" />
+          <span>
+            {PERSONAL_INFO.education.shortName} · B.Tech CSE &amp; BS ({PERSONAL_INFO.education.gpa} GPA)
+          </span>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-zinc-900/40 border border-white/[0.06] flex items-center gap-2.5">
-          <GraduationCap size={15} className="text-zinc-400 shrink-0" />
-          <span>B.Tech CSE &amp; Business Systems (8.3 GPA)</span>
-        </div>
-
-        <div className="p-3.5 rounded-xl bg-zinc-900/40 border border-white/[0.06] flex items-center gap-2.5">
-          <BookOpen size={15} className="text-zinc-400 shrink-0" />
-          <a href={PERSONAL_INFO.socials.blog} target="_blank" rel="noreferrer" className="hover:text-white transition-colors flex items-center gap-1">
-            dadudev.hashnode.dev
-          </a>
-        </div>
+        <a
+          href={PERSONAL_INFO.socials.blog}
+          target="_blank"
+          rel="noreferrer"
+          className="p-4 rounded-xl border border-zinc-200/80 dark:border-white/[0.07] bg-white/60 dark:bg-white/[0.02] hover:border-sky-500/40 flex items-center justify-between gap-3 text-xs font-mono text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
+        >
+          <span className="flex items-center gap-3">
+            <BookOpen size={15} className="text-sky-500 shrink-0" />
+            <span>dadudev.hashnode.dev</span>
+          </span>
+          <ArrowUpRight size={13} className="shrink-0 opacity-60" />
+        </a>
       </div>
     </section>
   );

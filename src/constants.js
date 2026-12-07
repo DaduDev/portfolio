@@ -1,145 +1,197 @@
 export const PERSONAL_INFO = {
   name: "Shaik Dadapeer",
-  nickname: "Dadu",
-  title: "Software Engineer & Distributed Systems Architect",
-  roles: [
-    "Software Engineer @ Capgemini",
-    ".NET Core & Microservices Architect",
-    "Azure & Cloud Solutions Specialist",
-    "Full-Stack & React / Next.js Developer",
-    "Generative AI & OCR Researcher"
-  ],
-  bio: "Hi! I am a Software Engineer at Capgemini specializing in high-throughput distributed systems, .NET Core microservices, asynchronous pipelines (RabbitMQ, gRPC), and modern frontend architectures with React, Next.js, and AngularJS. Passionate about decoupling complex enterprise systems, cloud-native deployments on Azure/AWS, and pushing the boundaries of AI-driven applications.",
+  handle: "dadudev",
+  avatarUrl: "/Screenshot%20(18).png",
+  role: "Software & AI Systems Engineer",
+  headline: "Engineering deterministic AI control planes, multi-agent systems, and high-throughput infrastructure.",
+  bio: "Software Engineer at Capgemini based in Bangalore, focused on async MCP execution control planes, multi-agent Google ADK & A2A orchestration, deterministic Python analytics, and enterprise aerospace data pipelines.",
   email: "shaikdadapeer4488@gmail.com",
   phone: "+91-9100816600",
   location: "Bangalore, India",
-  college: "Rajeev Gandhi Memorial College of Engineering and Technology (RGMCET)",
-  degree: "B.Tech in Computer Science & Engineering and Business Systems",
-  gpa: "8.3 / 10",
-  graduation: "May 2025",
+  timezone: "Asia/Kolkata",
   resumeUrl: "/SHAIKDADAPEER.pdf",
+  portfolioUrl: "https://dadudev.vercel.app/",
+  education: {
+    institution: "Rajeev Gandhi Memorial College of Engineering and Technology",
+    shortName: "RGMCET",
+    location: "Nandyal, AP",
+    degree: "B.Tech in Computer Science & Engineering and Business Systems",
+    graduation: "May 2025",
+    gpa: "8.4"
+  },
   socials: {
     github: "https://github.com/DaduDev",
     linkedin: "https://www.linkedin.com/in/dadapeer-shaik-762919273/",
-    twitter: "https://x.com/Dadu_Dev_",
-    blog: "https://dadudev.hashnode.dev/"
+    blog: "https://dadudev.hashnode.dev/",
+    twitter: "https://x.com/Dadu_Dev_"
   },
-  stats: [
-    { label: "Years of Experience", value: "2+" },
-    { label: "Industry Certifications", value: "9" },
-    { label: "Research Publications", value: "1" },
-    { label: "Core Tech Stacks", value: "15+" }
+  telemetryStats: [
+    { label: "Gateway p50 Speedup", value: "14.7x", detail: "934ms → 63ms (k6 100-VU)" },
+    { label: "Gateway p95 Speedup", value: "8.7x", detail: "3.10s → 355ms · 0% errors" },
+    { label: "Multi-Agent System", value: "4 Agents", detail: "Google ADK · A2A · SSE" },
+    { label: "F1 Dataset Scope", value: "1950–2024", detail: "Read-only DuckDB + FastF1" }
   ]
 };
 
 export const EXPERIENCES = [
   {
+    id: "capgemini",
     company: "Capgemini",
     role: "Software Engineer",
-    duration: "September 2025 - Present",
+    duration: "September 2025 – Present",
     location: "Bangalore, India",
     type: "Full-Time",
-    badge: "Current Role",
-    color: "from-blue-500 to-cyan-400",
+    active: true,
+    summary: "Aerospace technical documentation & Siemens Teamcenter enterprise data engineering.",
     points: [
-      "Engineered and maintained distributed enterprise platforms using .NET Core, successfully decoupling complex business logic into scalable, highly available microservices.",
-      "Designed low-latency, asynchronous data pipelines utilizing RabbitMQ and gRPC, optimizing inter-service communication and ensuring high system throughput for concurrent processes.",
-      "Developed and deployed end-to-end full-stack features, integrating robust backend APIs with dynamic AngularJS client interfaces and managing cloud infrastructure via Azure."
+      "Perform legacy-to-Siemens Teamcenter data migrations for a global aerospace client's technical engine manuals, troubleshooting file-level ingestion failures and debugging custom Java programs and processing scripts.",
+      "Support legacy manual build and rendering pipelines to output structured technical documentation for the client's web portal and offline storage distribution channels."
     ],
-    tech: [".NET Core", "Microservices", "RabbitMQ", "gRPC", "Azure", "AngularJS", "Docker", "REST APIs"]
+    tech: ["Java", "Siemens Teamcenter", "Data Migration", "Rendering Pipelines", "Enterprise Systems"]
   },
   {
+    id: "cognizant",
     company: "Cognizant Technology Solutions",
     role: "Programmer Analyst Trainee",
-    duration: "May 2025 - August 2025",
+    duration: "May 2025 – August 2025",
     location: "Chennai, India",
-    type: "Internship / Trainee",
-    badge: "Enterprise Training",
-    color: "from-emerald-400 to-teal-600",
+    type: "Trainee",
+    active: false,
+    summary: "Enterprise IT Service Management & ServiceNow platform administration.",
     points: [
-      "Streamlined enterprise application workflows by earning the ServiceNow Certified System Administrator (CSA) credential.",
-      "Mastered core IT Service Management (ITSM) architectures and application development lifecycles to support scalable enterprise software delivery.",
-      "Collaborated with cross-functional global teams on standardizing enterprise workflows, automated incident lifecycles, and configuration management."
+      "Completed ITSM training and earned the ServiceNow Certified System Administrator credential."
     ],
-    tech: ["ServiceNow", "ITSM", "JavaScript", "Enterprise Architecture", "Workflow Automation"]
-  },
-  {
-    company: "Rajeev Gandhi Memorial College of Engg & Tech",
-    role: "B.Tech in Computer Science & Engineering (Business Systems)",
-    duration: "2021 - May 2025",
-    location: "Nandyal, AP, India",
-    type: "Education",
-    badge: "GPA: 8.3 / 10",
-    color: "from-purple-500 to-pink-500",
-    points: [
-      "Graduated with distinction (8.3 GPA) in Computer Science & Engineering with Business Systems.",
-      "Conducted research on hybrid recommendation engines and OCR, leading to a peer-reviewed publication in Power System Technology.",
-      "Led technical project teams, competitive coding events, and open-source software workshops."
-    ],
-    tech: ["Algorithms", "Data Structures", "Distributed Systems", "Cloud Computing", "AI/ML"]
+    tech: ["ServiceNow CSA", "ITSM", "Workflow Automation"]
   }
 ];
 
-export const PROJECTS = [
+export const FEATURED_PROJECTS = [
+  {
+    id: "agent-gate",
+    index: "01",
+    title: "Agent-Gate",
+    subtitle: "Async MCP Tool-Execution Control Plane",
+    status: "Flagship Systems",
+    stack: ["Python 3.12+", "FastAPI", "PostgreSQL 16", "Redis 7 (Lua)", "OpenTelemetry", "k6"],
+    github: "https://github.com/DaduDev/Agent-Gate",
+    live: null,
+    highlights: [
+      "Built an async MCP tool-execution control plane in FastAPI enforcing deny-by-default RBAC, SSRF checks, PII audit redaction, and short-transaction PostgreSQL idempotency leases (ON CONFLICT DO NOTHING) committed outside downstream HTTP calls.",
+      "Implemented single-roundtrip Redis Lua (EVALSHA) circuit breakers for integer micro-dollar budgets and SHA-256 loop detection with fail-closed write semantics, plus bounded write-stubbed shadow canary diffing (asyncio.Semaphore).",
+      "Instrumented OpenTelemetry tracing and cut internal gateway overhead 14.7x at p50 (934ms → 63ms) and 8.7x at p95 (3.10s → 355ms) under 100-VU k6 load (0% errors) via DB/HTTP pool tuning, 5s TTL policy caching, and async SSRF fast-paths."
+    ],
+    benchmarks: [
+      { metric: "p50 Latency", before: "934ms", after: "63ms", delta: "14.7x faster" },
+      { metric: "p95 Latency", before: "3.10s", after: "355ms", delta: "8.7x faster" },
+      { metric: "100-VU k6 Load", before: "Baseline", after: "0% errors", delta: "Fail-closed" }
+    ],
+    pipelineSteps: [
+      {
+        label: "01 / Policy & SSRF Guard",
+        detail: "Deny-by-default RBAC, 5s TTL policy cache, async SSRF fast-paths, and PII audit redaction before dispatch."
+      },
+      {
+        label: "02 / Redis Lua Circuit Breaker",
+        detail: "Single-roundtrip EVALSHA enforces integer micro-dollar budgets and SHA-256 loop detection with fail-closed writes."
+      },
+      {
+        label: "03 / PG Idempotency Lease",
+        detail: "Short-transaction PostgreSQL leases (ON CONFLICT DO NOTHING) committed outside downstream HTTP execution."
+      },
+      {
+        label: "04 / Canary & OTel Tracing",
+        detail: "Bounded write-stubbed shadow canary diffing via asyncio.Semaphore with full OpenTelemetry span instrumentation."
+      }
+    ]
+  },
+  {
+    id: "pitwall-ai",
+    index: "02",
+    title: "PitWallAI",
+    subtitle: "Multi-Agent F1 Telemetry & Race Strategy Intelligence",
+    status: "Live Production",
+    stack: ["Google ADK", "Gemini", "FastAPI", "DuckDB", "React", "Docker", "Supabase"],
+    github: "https://github.com/DaduDev/Pit_Wall_AI",
+    live: "https://pit-wall-ai.onrender.com/",
+    highlights: [
+      "Architected a 4-agent Google ADK and A2A system (HistoricalSQLAgent, TelemetryAgent, ResearchAgent, PresentationAgent) using task delegation and SSE streaming to decouple historical SQL, F1 telemetry, web grounding, and declarative UI rendering.",
+      "Avoided cross-agent payload serialization overhead via an in-process ArtifactStore, routing analytics through deterministic Python tools—read-only DuckDB SQL (1950–2024 F1 records), cached FastF1/OpenF1 streams, and a CircuitCornerEngine—to eliminate LLM calculation hallucinations.",
+      "Deployed a containerized FastAPI backend paired with a React/Vite frontend, synchronized Plotly visualizations, and Supabase authentication."
+    ],
+    benchmarks: [
+      { metric: "Architecture", before: "4 ADK Agents", after: "A2A + SSE", delta: "Zero serialization overhead" },
+      { metric: "Data Engine", before: "1950–2024 F1", after: "DuckDB + FastF1", delta: "Deterministic SQL" },
+      { metric: "Math Integrity", before: "LLM Guesswork", after: "Python Tools", delta: "Zero hallucinations" }
+    ],
+    pipelineSteps: [
+      {
+        label: "HistoricalSQLAgent",
+        detail: "Executes read-only DuckDB SQL across 1950–2024 Formula 1 records without exposing raw math to the LLM."
+      },
+      {
+        label: "TelemetryAgent",
+        detail: "Streams cached FastF1/OpenF1 telemetry and computes deterministic apex metrics via CircuitCornerEngine."
+      },
+      {
+        label: "ResearchAgent",
+        detail: "Performs web grounding and race-context synthesis delegated over Google A2A protocol."
+      },
+      {
+        label: "PresentationAgent",
+        detail: "Reads shared objects via in-process ArtifactStore and streams declarative UI & synchronized Plotly charts over SSE."
+      }
+    ]
+  }
+];
+
+export const PAST_PROJECTS = [
   {
     id: "techticket",
     title: "TechTicket",
     tagline: "High-Concurrency Distributed Event Booking System",
-    description: "Architected a highly available online event booking platform powered by .NET Core microservices. Designed asynchronous order message queuing with RabbitMQ to handle surges in concurrent ticketing traffic without lock contention, paired with a responsive AngularJS client.",
+    description:
+      "Architected a highly available online event booking platform powered by .NET Core microservices. Designed asynchronous order message queuing with RabbitMQ to handle surges in concurrent ticketing traffic without lock contention, paired with a responsive AngularJS client.",
     category: "Microservices",
-    featured: true,
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80",
+    image:
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80",
     tech: [".NET Core", "Microservices", "RabbitMQ", "AngularJS", "Azure", "Docker", "SQL Server"],
-    architecture: {
-      overview: "Decoupled Event Catalog, Reservation Engine, and Payment Gateway into independent microservices.",
-      keyHighlight: "Handles 10,000+ concurrent reservation requests with zero ticket overselling via distributed lock queues in RabbitMQ.",
-      interService: "gRPC and RabbitMQ Pub/Sub for sub-millisecond asynchronous messaging."
-    },
     github: "https://github.com/DaduDev",
-    demo: "https://github.com/DaduDev"
+    demo: null
   },
   {
     id: "carauction",
     title: "CarAuctionApp",
     tagline: "Real-Time Distributed Vehicle Auction & Bidding Platform",
-    description: "Architected a distributed car auction platform utilizing a .NET Core microservices backend to effectively decouple vehicle search and live bidding domains. Integrated high-frequency real-time bid broadcasts with a modern ReactJS frontend.",
+    description:
+      "Architected a distributed car auction platform utilizing a .NET Core microservices backend to effectively decouple vehicle search and live bidding domains. Integrated high-frequency real-time bid broadcasts via SignalR/gRPC with a modern ReactJS frontend.",
     category: "Full-Stack",
-    featured: true,
-    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&auto=format&fit=crop&q=80",
+    image:
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&auto=format&fit=crop&q=80",
     tech: [".NET Core", "ReactJS", "gRPC", "SignalR", "PostgreSQL", "Docker", "Tailwind CSS"],
-    architecture: {
-      overview: "Search service indexed in PostgreSQL; Bidding engine operates with in-memory state and gRPC replication.",
-      keyHighlight: "Ultra-low-latency bid broadcasts via WebSockets/SignalR with millisecond synchronization across all bidding participants.",
-      interService: "gRPC endpoints ensure instant communication between the Auction manager and Bid evaluation services."
-    },
     github: "https://github.com/DaduDev",
-    demo: "https://github.com/DaduDev"
+    demo: null
   },
   {
     id: "medpro",
     title: "MedPro: AI OCR & Medicine Recommender",
     tagline: "Peer-Reviewed Hybrid OCR & Pharmaceutical Recommendation System",
-    description: "Built a Python and Flask-based hybrid recommendation system integrating advanced computer vision OCR to extract handwritten and printed prescription text, matching active ingredients to suggest verified alternative medicines.",
+    description:
+      "Built a Python and Flask-based hybrid recommendation system integrating computer vision OCR to extract handwritten and printed prescription text, matching active ingredients to suggest verified alternative medicines.",
     category: "AI & ML",
-    featured: true,
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&auto=format&fit=crop&q=80",
-    tech: ["Python", "Flask", "Tesseract OCR", "NLP", "Machine Learning", "Scikit-Learn", "React"],
-    architecture: {
-      overview: "Image pre-processing pipeline (binarization, skew correction) -> OCR text extraction -> Chemical compound fuzzy matching -> Hybrid recommender engine.",
-      keyHighlight: "Peer-reviewed and published in Power System Technology (March 2025).",
-      interService: "Flask REST API communicating with React UI client for rapid scanning and medicine comparison."
-    },
+    image:
+      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&auto=format&fit=crop&q=80",
+    tech: ["Python", "Flask", "Tesseract OCR", "NLP", "Scikit-Learn", "React"],
     github: "https://github.com/DaduDev",
-    demo: "https://github.com/DaduDev",
-    publicationBadge: "Published in Power System Technology (2025)"
+    demo: null,
+    publicationBadge: "Published in Power System Technology (Mar 2025)"
   },
   {
     id: "feedback",
     title: "Feed-Back App",
     tagline: "Anonymous Social Feedback & Dynamic Message Link Engine",
-    description: "Modern, engaging social platform that allows users to receive anonymous constructive messages and queries through a unique customized link.",
+    description:
+      "Modern social platform allowing users to receive anonymous constructive messages and queries through a unique customized link.",
     category: "Full-Stack",
-    featured: false,
     image: "/feedbackApp.png",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB", "Vercel"],
     github: "https://github.com/DaduDev",
@@ -149,9 +201,9 @@ export const PROJECTS = [
     id: "quiz",
     title: "Interactive Quiz Engine",
     tagline: "Dynamic Cloud-Backed Assessment & Score Analytics System",
-    description: "Interactive real-time quiz application loaded dynamically from Firebase with live score calculating, timer metrics, and performance review breakdown.",
+    description:
+      "Interactive real-time quiz application loaded dynamically from Firebase with live score calculation, timer metrics, and performance review breakdown.",
     category: "Web Apps",
-    featured: false,
     image: "/quizApp.png",
     tech: ["ReactJS", "Firebase Firestore", "Tailwind CSS", "Vercel"],
     github: "https://github.com/DaduDev",
@@ -161,9 +213,9 @@ export const PROJECTS = [
     id: "todo",
     title: "TaskFlow Organizer",
     tagline: "Minimalist High-Productivity Task Management Workspace",
-    description: "Snappy, responsive task organization suite featuring atomic local state syncing, category filtering, and micro-interactions for daily developer productivity.",
+    description:
+      "Snappy, responsive task organization suite featuring atomic local state syncing, category filtering, and micro-interactions for daily developer productivity.",
     category: "Web Apps",
-    featured: false,
     image: "/todo.png",
     tech: ["ReactJS", "LocalStorage API", "Tailwind CSS", "Netlify"],
     github: "https://github.com/DaduDev",
@@ -171,184 +223,59 @@ export const PROJECTS = [
   }
 ];
 
-export const SKILL_CATEGORIES = [
+export const SKILL_GROUPS = [
   {
-    name: "Languages",
-    icon: "code",
-    skills: [
-      { name: "C#", level: 92, icon: "SiCsharp", color: "#239120" },
-      { name: "Java", level: 85, icon: "FaJava", color: "#007396" },
-      { name: "Python", level: 90, icon: "SiPython", color: "#3776AB" },
-      { name: "JavaScript (ES6+)", level: 94, icon: "SiJavascript", color: "#F7DF1E" },
-      { name: "TypeScript", level: 88, icon: "SiTypescript", color: "#3178C6" },
-      { name: "C", level: 80, icon: "SiC", color: "#A8B9CC" }
-    ]
+    id: "languages",
+    index: "01",
+    name: "Programming Languages",
+    items: ["Python", "Java", "TypeScript", "C", "SQL"]
   },
   {
-    name: "Backend & Microservices",
-    icon: "server",
-    skills: [
-      { name: ".NET Core", level: 94, icon: "SiDotnet", color: "#512BD4" },
-      { name: "Microservices Architecture", level: 92, icon: "FaNetworkWired", color: "#00f2fe" },
-      { name: "RabbitMQ", level: 88, icon: "SiRabbitmq", color: "#FF6600" },
-      { name: "gRPC", level: 86, icon: "SiGrpc", color: "#244c5a" },
-      { name: "Spring Boot", level: 80, icon: "SiSpringboot", color: "#6DB33F" },
-      { name: "RESTful APIs", level: 95, icon: "TbApi", color: "#10b981" },
-      { name: "API Gateways & Eureka", level: 85, icon: "BiServer", color: "#8b5cf6" }
-    ]
+    id: "frameworks",
+    index: "02",
+    name: "Frameworks & Protocols",
+    items: ["FastAPI", "Flask", "Google ADK", "A2A Protocol", "MCP", "SQLAlchemy", "React"]
   },
   {
-    name: "Cloud & DevOps",
-    icon: "cloud",
-    skills: [
-      { name: "Microsoft Azure", level: 90, icon: "VscAzure", color: "#0078D4" },
-      { name: "AWS Cloud", level: 82, icon: "FaAws", color: "#FF9900" },
-      { name: "Docker", level: 88, icon: "SiDocker", color: "#2496ED" },
-      { name: "Kubernetes", level: 78, icon: "SiKubernetes", color: "#326CE5" },
-      { name: "Git & GitHub", level: 95, icon: "FaGithub", color: "#F05032" },
-      { name: "CI / CD Pipelines", level: 84, icon: "VscGitPullRequest", color: "#00f2fe" }
-    ]
+    id: "data",
+    index: "03",
+    name: "Data & Observability",
+    items: ["PostgreSQL", "Redis (Lua)", "DuckDB", "OpenTelemetry", "k6"]
   },
   {
-    name: "Frontend & UI",
-    icon: "layout",
-    skills: [
-      { name: "ReactJS", level: 92, icon: "FaReact", color: "#61DAFB" },
-      { name: "Next.js", level: 86, icon: "SiNextdotjs", color: "#ffffff" },
-      { name: "AngularJS", level: 85, icon: "SiAngular", color: "#DD0031" },
-      { name: "Tailwind CSS", level: 95, icon: "SiTailwindcss", color: "#06B6D4" },
-      { name: "HTML5 & CSS3", level: 96, icon: "FaHtml5", color: "#E34F26" },
-      { name: "Framer Motion", level: 88, icon: "SiFramer", color: "#0055FF" }
-    ]
-  },
-  {
-    name: "Databases & Storage",
-    icon: "database",
-    skills: [
-      { name: "PostgreSQL", level: 88, icon: "SiPostgresql", color: "#4169E1" },
-      { name: "MySQL", level: 90, icon: "SiMysql", color: "#4479A1" },
-      { name: "MongoDB", level: 86, icon: "SiMongodb", color: "#47A248" },
-      { name: "Firebase / Firestore", level: 85, icon: "SiFirebase", color: "#FFCA28" }
-    ]
-  },
-  {
-    name: "AI, Data & Enterprise",
-    icon: "cpu",
-    skills: [
-      { name: "Generative AI", level: 90, icon: "RiSparklingFill", color: "#8b5cf6" },
-      { name: "ServiceNow (CSA & ITSM)", level: 88, icon: "SiServicenow", color: "#81B5A1" },
-      { name: "OCR & Computer Vision", level: 86, icon: "BiScan", color: "#00f2fe" },
-      { name: "Tableau", level: 80, icon: "SiTableau", color: "#E97627" },
-      { name: "CS50x Computer Science", level: 95, icon: "FaGraduationCap", color: "#C90000" }
-    ]
+    id: "cloud",
+    index: "04",
+    name: "Cloud & Tools",
+    items: ["Docker", "Azure", "AWS", "GCP", "Git", "GitHub"]
   }
 ];
 
 export const CERTIFICATIONS = [
   {
+    id: "claude-architect",
+    title: "Claude Certified Architect – Professional",
+    issuer: "Anthropic",
+    badge: "AI Architecture",
+    description: "Validated expertise in designing production agentic architectures, MCP integrations, context engineering, and resilient Claude-powered systems.",
+    verifyUrl: "https://www.credly.com/badges/10cedd05-2d60-4400-992e-5635f1d98019/public_url",
+    verifyLabel: "Verify on Credly"
+  },
+  {
     id: "az-204",
     title: "Azure Developer Associate (AZ-204)",
     issuer: "Microsoft",
-    category: "Cloud",
-    icon: "azure",
-    glowColor: "from-blue-600 to-cyan-500",
-    skillsLearned: "Cloud Apps, Azure Functions, Containers, Cosmos DB, Azure Storage, Security",
-    verifyUrl: "https://learn.microsoft.com/en-us/credentials/certifications/azure-developer/"
-  },
-  {
-    id: "aws-consultant",
-    title: "AWS Cloud Technology Consultant",
-    issuer: "Amazon Web Services",
-    category: "Cloud",
-    icon: "aws",
-    glowColor: "from-amber-500 to-orange-600",
-    skillsLearned: "AWS Architecture, IAM, EC2, S3, RDS, Serverless, Cloud Economics",
-    verifyUrl: "https://aws.amazon.com/certification/"
-  },
-  {
-    id: "az-900",
-    title: "Azure Fundamentals (AZ-900)",
-    issuer: "Microsoft",
-    category: "Cloud",
-    icon: "azure",
-    glowColor: "from-blue-500 to-sky-400",
-    skillsLearned: "Core Azure Services, Cloud Concepts, Governance, Security & Pricing",
-    verifyUrl: "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/"
-  },
-  {
-    id: "google-genai",
-    title: "Google Generative AI Leader",
-    issuer: "Google Cloud",
-    category: "AI & ML",
-    icon: "google",
-    glowColor: "from-emerald-400 to-blue-500",
-    skillsLearned: "Generative AI Strategy, Foundation Models, LLM Orchestration, Responsible AI",
-    verifyUrl: "https://cloud.google.com/"
-  },
-  {
-    id: "ai-900",
-    title: "Azure AI Fundamentals (AI-900)",
-    issuer: "Microsoft",
-    category: "AI & ML",
-    icon: "azure",
-    glowColor: "from-indigo-500 to-purple-500",
-    skillsLearned: "Computer Vision, Natural Language Processing, Conversational AI, Azure Cognitive Services",
-    verifyUrl: "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/"
-  },
-  {
-    id: "claude-associate",
-    title: "Claude Certified Associate – Foundations",
-    issuer: "Anthropic",
-    category: "AI & ML",
-    icon: "anthropic",
-    glowColor: "from-amber-600 to-red-500",
-    skillsLearned: "Prompt Engineering, Claude Architecture, Context Windows, System Instructions",
-    verifyUrl: "https://anthropic.com/"
-  },
-  {
-    id: "claude-dev",
-    title: "Claude Certified Developer – Foundations",
-    issuer: "Anthropic",
-    category: "AI & ML",
-    icon: "anthropic",
-    glowColor: "from-orange-500 to-rose-600",
-    skillsLearned: "Tool Calling, Anthropic API, Agentic Workflows, Vision & Multimodal Integration",
-    verifyUrl: "https://anthropic.com/"
+    badge: "Cloud Engineering",
+    description: "Certified in building, deploying, and optimizing cloud-native compute, containerized services, storage, and security on Microsoft Azure.",
+    verifyUrl: "https://learn.microsoft.com/api/credentials/share/en-us/DadapeerShaik-9903/EBBB58AABB08C64C?sharingId=D554B5F7CBB902A8",
+    verifyLabel: "Verify on Microsoft Learn"
   },
   {
     id: "servicenow-csa",
-    title: "ServiceNow System Administrator (CSA)",
+    title: "ServiceNow Certified System Administrator",
     issuer: "ServiceNow",
-    category: "Enterprise Systems",
-    icon: "servicenow",
-    glowColor: "from-teal-500 to-emerald-600",
-    skillsLearned: "ITSM Architectures, Workflow Automation, CMDB, User Administration, Scripting",
-    verifyUrl: "https://www.servicenow.com/"
-  },
-  {
-    id: "cs50x",
-    title: "CS50x: Computer Science",
-    issuer: "Harvard University",
-    category: "Fundamentals",
-    icon: "harvard",
-    glowColor: "from-rose-600 to-red-700",
-    skillsLearned: "C, Memory Management, Data Structures, Algorithms, Python, SQL, Web Programming",
-    verifyUrl: "https://cs50.harvard.edu/"
+    badge: "Enterprise ITSM",
+    description: "Earned during Cognizant ITSM training covering platform configuration, workflow automation, and enterprise service management.",
+    verifyUrl: null,
+    verifyLabel: "Enterprise Credential"
   }
 ];
-
-export const PUBLICATIONS = [
-  {
-    title: "MedPro: A Hybrid Recommendation System with Advanced OCR for Medical Applications",
-    journal: "Power System Technology",
-    date: "March 2025",
-    type: "Peer-Reviewed Journal Publication",
-    abstract: "Presents a novel hybrid recommendation system coupled with high-precision optical character recognition (OCR) pipeline that processes printed and handwritten medical prescriptions, disambiguates active pharmaceutical compounds, and recommends safe, bio-equivalent alternatives.",
-    keywords: ["Optical Character Recognition", "Hybrid Recommendation", "Machine Learning", "Health Tech", "Computer Vision"],
-    link: "https://github.com/DaduDev"
-  }
-];
-
-export const EMAIL_JS_SERVICE_ID = process.env.REACT_APP_EMAIL_JS_SERVICE_ID || "service_default";
-export const EMAIL_JS_TEMPLATE_ID = process.env.REACT_APP_EMAIL_JS_TEMPLATE_ID || "template_default";
-export const EMAIL_JS_PUBLIC_KEY = process.env.REACT_APP_EMAIL_JS_PUBLIC_KEY || "key_default";

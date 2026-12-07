@@ -1,131 +1,205 @@
-import React from 'react';
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Twitter, BookOpen } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Copy,
+  Check,
+  Github,
+  Linkedin,
+  BookOpen,
+  Terminal
+} from 'lucide-react';
 import { PERSONAL_INFO } from '../constants';
-import { playClickSound } from '../utils/sound';
+import { playClickSound, playSuccessSound } from '../utils/sound';
 
-const Hero = () => {
-  const scrollToSection = (id) => {
-    playClickSound();
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+const Hero = ({ onOpenPalette }) => {
+  const [istTime, setIstTime] = useState('');
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).format(new Date());
+        setIstTime(formatted);
+      } catch {
+        setIstTime('');
+      }
+    };
+    updateClock();
+    const timer = setInterval(updateClock, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText(PERSONAL_INFO.email);
+    playSuccessSound();
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2000);
   };
 
   return (
-    <section id="home" className="relative min-h-[90vh] flex flex-col justify-center items-center pt-32 pb-16 px-4 sm:px-6">
-      <div className="max-w-4xl mx-auto w-full flex flex-col items-center text-center">
-        {/* Availability Status */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-white/[0.08] mb-8 text-xs font-mono text-zinc-300">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>Software Engineer at Capgemini • Bangalore, India</span>
+    <section id="home" className="relative pt-28 sm:pt-32 pb-16 px-5 sm:px-10">
+      {/* Top Telemetry Rail */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-8 mb-10 border-b border-zinc-200/80 dark:border-white/[0.07] text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+        <div className="inline-flex items-center gap-2">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+          </span>
+          <span className="text-zinc-800 dark:text-zinc-200 font-medium">
+            Software Engineer @ Capgemini
+          </span>
+          <span className="hidden sm:inline text-zinc-400 dark:text-zinc-600">•</span>
+          <span className="hidden sm:inline">Bangalore, IN</span>
         </div>
 
-        {/* Dadapeer Portrait Avatar */}
-        <div className="relative mb-6">
-          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white/[0.12] shadow-xl">
+        <div className="flex items-center gap-3">
+          {istTime && (
+            <span className="tabular-nums">
+              BLR {istTime} IST
+            </span>
+          )}
+          <button
+            onClick={() => {
+              playClickSound();
+              onOpenPalette();
+            }}
+            className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded border border-zinc-200 dark:border-white/[0.1] hover:border-sky-500/40 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
+          >
+            <Terminal size={11} />
+            <span>⌘K</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Main Editorial Intro */}
+      <div className="flex flex-col-reverse sm:flex-row sm:items-start justify-between gap-8 mb-10">
+        <div className="space-y-5 max-w-2xl">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-sky-500/10 border border-sky-500/20 text-[11px] font-mono text-sky-700 dark:text-sky-300">
+            <span>AI Systems · Control Planes · Multi-Agent Tooling</span>
+          </div>
+
+          <h1 className="font-display text-4xl sm:text-5xl md:text-[54px] font-bold tracking-[-0.035em] leading-[1.05] text-zinc-950 dark:text-white">
+            {PERSONAL_INFO.name}
+          </h1>
+
+          <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed font-normal">
+            {PERSONAL_INFO.headline}
+          </p>
+
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
+            Building async <span className="text-zinc-900 dark:text-zinc-100 font-medium">MCP execution gateways</span> in FastAPI + Redis Lua, multi-agent <span className="text-zinc-900 dark:text-zinc-100 font-medium">Google ADK &amp; A2A</span> telemetry workflows with DuckDB, and enterprise <span className="text-zinc-900 dark:text-zinc-100 font-medium">Siemens Teamcenter</span> migration pipelines at Capgemini.
+          </p>
+        </div>
+
+        {/* Minimalist Avatar Frame */}
+        <div className="shrink-0">
+          <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/[0.15] bg-zinc-100 dark:bg-zinc-900 shadow-md">
             <img
-              src="/Amogha.jpg"
-              alt="Shaik Dadapeer"
-              className="w-full h-full object-cover object-top"
+              src={PERSONAL_INFO.avatarUrl}
+              alt={PERSONAL_INFO.name}
+              className="w-full h-full object-cover object-center"
             />
           </div>
         </div>
+      </div>
 
-        {/* Name Title */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white mb-4">
-          Shaik Dadapeer
-        </h1>
-
-        {/* Role Subheading */}
-        <p className="text-lg sm:text-xl md:text-2xl text-zinc-300 font-medium max-w-2xl mb-6 tracking-tight">
-          Engineering scalable distributed systems, .NET Core microservices, and modern web architectures.
-        </p>
-
-        {/* Narrative */}
-        <p className="max-w-xl text-zinc-400 text-sm sm:text-base mb-10 leading-relaxed font-normal">
-          Building high-throughput enterprise platforms using <span className="text-zinc-200">.NET Core</span>, asynchronous low-latency messaging with <span className="text-zinc-200">RabbitMQ &amp; gRPC</span>, and responsive frontends with <span className="text-zinc-200">React &amp; AngularJS</span>.
-        </p>
-
-        {/* Action Controls */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
+      {/* Tactile Action Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-12">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
-            onClick={() => scrollToSection('projects')}
-            className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-white text-zinc-950 hover:bg-zinc-200 transition-colors flex items-center gap-1.5 cursor-pointer font-sans"
+            onClick={() => {
+              playClickSound();
+              document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 hover:bg-zinc-700 dark:hover:bg-zinc-200 transition-colors cursor-pointer"
           >
-            <span>View Projects</span>
-            <ArrowDown size={14} />
+            <span>Explore Systems</span>
+            <ArrowDownRight size={15} />
           </button>
 
           <a
             href={PERSONAL_INFO.resumeUrl}
-            download="Shaik_Dadapeer_Resume.pdf"
             target="_blank"
             rel="noreferrer"
-            className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/[0.1] hover:border-white/[0.2] transition-colors flex items-center gap-1.5 cursor-pointer font-sans"
+            onClick={() => playClickSound()}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-zinc-200 dark:border-white/[0.12] bg-white/70 dark:bg-white/[0.03] text-zinc-800 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-white/[0.25] transition-colors"
           >
-            <span>Resume</span>
+            <span>Resume PDF</span>
             <ArrowUpRight size={14} className="text-zinc-400" />
           </a>
 
           <button
-            onClick={() => scrollToSection('contact')}
-            className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-transparent hover:bg-zinc-900 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+            onClick={handleCopyEmail}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-mono border border-zinc-200/80 dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:border-zinc-300 dark:hover:border-white/[0.2] transition-colors"
           >
-            Contact
+            {copiedEmail ? (
+              <>
+                <Check size={13} className="text-emerald-500" />
+                <span className="text-emerald-600 dark:text-emerald-400">Copied email</span>
+              </>
+            ) : (
+              <>
+                <Copy size={13} />
+                <span>Copy email</span>
+              </>
+            )}
           </button>
         </div>
 
-        {/* Social Icons Strip */}
-        <div className="flex items-center gap-4 text-zinc-400 mb-14">
+        {/* Social Links */}
+        <div className="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
           <a
             href={PERSONAL_INFO.socials.github}
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="hover:text-white transition-colors p-1"
+            className="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-white/[0.06] hover:text-zinc-950 dark:hover:text-white transition-colors"
           >
-            <Github size={18} />
+            <Github size={17} />
           </a>
           <a
             href={PERSONAL_INFO.socials.linkedin}
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="hover:text-white transition-colors p-1"
+            className="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-white/[0.06] hover:text-zinc-950 dark:hover:text-white transition-colors"
           >
-            <Linkedin size={18} />
-          </a>
-          <a
-            href={PERSONAL_INFO.socials.twitter}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Twitter / X"
-            className="hover:text-white transition-colors p-1"
-          >
-            <Twitter size={18} />
+            <Linkedin size={17} />
           </a>
           <a
             href={PERSONAL_INFO.socials.blog}
             target="_blank"
             rel="noreferrer"
             aria-label="Hashnode Tech Blog"
-            className="hover:text-white transition-colors p-1"
+            className="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-white/[0.06] hover:text-zinc-950 dark:hover:text-white transition-colors"
           >
-            <BookOpen size={18} />
+            <BookOpen size={17} />
           </a>
         </div>
+      </div>
 
-        {/* Clean Metrics Line */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full max-w-3xl pt-8 border-t border-zinc-800/80">
-          {PERSONAL_INFO.stats.map((stat, idx) => (
-            <div key={idx} className="text-center">
-              <div className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                {stat.value}
-              </div>
-              <div className="text-xs text-zinc-500 font-normal mt-0.5">
-                {stat.label}
-              </div>
+      {/* Telemetry Metrics Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 border border-zinc-200/90 dark:border-white/[0.08] rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-zinc-200/90 dark:divide-white/[0.08] bg-white/60 dark:bg-white/[0.02]">
+        {PERSONAL_INFO.telemetryStats.map((stat, idx) => (
+          <div key={idx} className="p-4 sm:p-5">
+            <div className="font-display text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+              {stat.value}
             </div>
-          ))}
-        </div>
+            <div className="text-xs font-medium text-zinc-700 dark:text-zinc-300 mt-0.5">
+              {stat.label}
+            </div>
+            <div className="text-[11px] font-mono text-zinc-500 dark:text-zinc-500 mt-1">
+              {stat.detail}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

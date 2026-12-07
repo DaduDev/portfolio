@@ -8,25 +8,27 @@ const AmbientBackground = () => {
       setMousePosition({ x: e.clientX, y: e.clientY });
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-[#09090b]">
-      {/* Subtle, soft ambient spotlight following cursor */}
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-zinc-50 dark:bg-[#07080a] transition-colors duration-300">
+      {/* Subtle architectural coordinate grid */}
+      <div className="absolute inset-0 bg-architectural-grid opacity-80 dark:opacity-100" />
+
+      {/* Top atmospheric precision glow */}
+      <div className="absolute -top-48 left-1/2 -translate-x-1/2 w-[780px] h-[380px] rounded-full bg-sky-500/[0.07] dark:bg-sky-400/[0.06] blur-[120px]" />
+
+      {/* Cursor-following subtle radial spotlight */}
       <div
-        className="absolute w-[600px] h-[600px] rounded-full opacity-20 blur-[130px] transition-all duration-300 ease-out pointer-events-none"
+        className="hidden md:block absolute w-[520px] h-[520px] rounded-full blur-[110px] transition-transform duration-300 ease-out"
         style={{
-          background: 'radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%)',
-          left: `${mousePosition.x - 300}px`,
-          top: `${mousePosition.y - 300}px`,
+          background:
+            'radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, rgba(56, 189, 248, 0) 70%)',
+          transform: `translate3d(${mousePosition.x - 260}px, ${mousePosition.y - 260}px, 0)`,
         }}
       />
-
-      {/* Gentle, calm ambient glows */}
-      <div className="absolute top-0 right-1/4 w-[500px] h-[400px] bg-zinc-800/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[400px] bg-zinc-800/10 rounded-full blur-[140px] pointer-events-none" />
     </div>
   );
 };

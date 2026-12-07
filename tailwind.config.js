@@ -8,10 +8,13 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
+        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       colors: {
+        obsidian: '#07080A',
+        surface: '#0D0F13',
         zinc: {
           950: '#09090b',
           900: '#121215',
@@ -29,6 +32,7 @@ module.exports = {
       animation: {
         'fade-in': 'fadeIn 0.5s ease-out forwards',
         'subtle-pulse': 'subtlePulse 4s ease-in-out infinite',
+        'scanline': 'scanline 8s linear infinite',
       },
       keyframes: {
         fadeIn: {
@@ -37,10 +41,14 @@ module.exports = {
         },
         subtlePulse: {
           '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.6' },
+          '50%': { opacity: '0.5' },
+        },
+        scanline: {
+          '0%': { transform: 'translateY(-100%)' },
+          '100%': { transform: 'translateY(1000%)' },
         }
       }
     },
   },
   plugins: [],
-}
+};
