@@ -50,6 +50,17 @@ const CommandPalette = ({
   const actions = useMemo(
     () => [
       {
+        id: 'nav-github',
+        group: 'Navigate',
+        label: 'Jump to GitHub Activity',
+        shortcut: '#github',
+        icon: Github,
+        run: () => {
+          document.getElementById('github')?.scrollIntoView({ behavior: 'smooth' });
+          onClose();
+        }
+      },
+      {
         id: 'nav-projects',
         group: 'Navigate',
         label: 'Jump to Systems & Projects',

@@ -1,6 +1,7 @@
 export const PERSONAL_INFO = {
   name: "Shaik Dadapeer",
   handle: "dadudev",
+  githubUsername: "DaduDev",
   avatarUrl: "/Screenshot%20(18).png",
   role: "Software & AI Systems Engineer",
   headline: "Engineering deterministic AI control planes, multi-agent systems, and high-throughput infrastructure.",

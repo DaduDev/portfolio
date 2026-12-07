@@ -5,6 +5,7 @@ import { playClickSound } from '../utils/sound';
 
 const navItems = [
   { name: 'About', href: '#about' },
+  { name: 'Activity', href: '#github' },
   { name: 'Projects', href: '#projects' },
   { name: 'Experience', href: '#experience' },
   { name: 'Stack', href: '#skills' },
@@ -28,7 +29,7 @@ const Navbar = ({
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 24);
-      const sections = ['home', 'about', 'projects', 'experience', 'skills', 'certifications', 'contact'];
+      const sections = ['home', 'about', 'github', 'projects', 'experience', 'skills', 'certifications', 'contact'];
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {

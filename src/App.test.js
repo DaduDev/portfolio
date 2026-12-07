@@ -10,6 +10,7 @@ test('renders flagship systems, past projects, profile image, and credentials', 
   );
 
   expect(screen.getByRole('heading', { name: /Shaik Dadapeer/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /GitHub Activity/i })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: /Agent-Gate/i })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: /PitWallAI/i })).toBeInTheDocument();
 

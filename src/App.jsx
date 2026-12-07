@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
+import GitHubActivitySection from './components/GitHubActivitySection';
 import ProjectsSection from './components/ProjectsSection';
 import ExperienceSection from './components/ExperienceSection';
 import SkillsSection from './components/SkillsSection';
@@ -149,6 +150,9 @@ const App = () => {
         <main className="flex flex-col divide-y divide-zinc-200/80 dark:divide-white/[0.07]">
           <Hero onOpenPalette={() => setPaletteOpen(true)} />
           <AboutSection />
+          <div className="h-6 sm:h-7 bg-hatch-band" aria-hidden="true" />
+          <GitHubActivitySection />
+          <div className="h-6 sm:h-7 bg-hatch-band" aria-hidden="true" />
           <ProjectsSection />
           <ExperienceSection />
           <SkillsSection />
