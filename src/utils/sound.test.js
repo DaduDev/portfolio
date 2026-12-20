@@ -1,5 +1,5 @@
-describe('sound utility mute/unmute and ambient music control', () => {
-  let mockGain;
+describe('sound utility masterGain mute/unmute and ambient music control', () => {
+  let createdGains;
   let mockAudioCtx;
   let sound;
 
@@ -20,6 +20,7 @@ describe('sound utility mute/unmute and ambient music control', () => {
           gainParam.value = v;
         }),
         cancelScheduledValues: jest.fn(),
+        cancelAndHoldAtTime: jest.fn(),
       };
       return {
         gain: gainParam,
@@ -52,11 +53,11 @@ describe('sound utility mute/unmute and ambient music control', () => {
       connect: jest.fn(),
     });
 
-    const createdGains = [];
+    createdGains = [];
     mockAudioCtx = {
       state: 'running',
       currentTime: 0,
-      destination: {},
+      destination: { id: 'destination' },
       resume: jest.fn(() => Promise.resolve()),
       createGain: jest.fn(() => {
         const node = makeGainNode();
@@ -69,7 +70,6 @@ describe('sound utility mute/unmute and ambient music control', () => {
 
     window.AudioContext = jest.fn(() => mockAudioCtx);
     sound = require('./sound');
-    mockGain = () => createdGains[0];
   });
 
   afterEach(() => {
@@ -78,11 +78,14 @@ describe('sound utility mute/unmute and ambient music control', () => {
     delete window.AudioContext;
   });
 
-  test('muting while music is playing ramps music gain to 0 without stopping playback', () => {
+  test('routes music through masterGain and physically disconnects on mute without stopping playback', () => {
     expect(sound.startAmbientMusic()).toBe(true);
     expect(sound.isAmbientMusicPlaying()).toBe(true);
 
-    const musicGain = mockGain();
+    const masterGain = createdGains[0];
+    const musicGain = createdGains[1];
+    expect(masterGain.connect).toHaveBeenCalledWith(mockAudioCtx.destination);
+    expect(musicGain.connect).toHaveBeenCalledWith(masterGain);
     expect(musicGain.gain.linearRampToValueAtTime).toHaveBeenCalledWith(0.28, 1.5);
 
     mockAudioCtx.currentTime = 2;
@@ -90,61 +93,85 @@ describe('sound utility mute/unmute and ambient music control', () => {
 
     expect(sound.isSoundEnabled()).toBe(false);
     expect(sound.isAmbientMusicPlaying()).toBe(true);
-    expect(musicGain.gain.cancelScheduledValues).toHaveBeenCalledWith(2);
-    expect(musicGain.gain.linearRampToValueAtTime).toHaveBeenLastCalledWith(0, 2.08);
-    expect(musicGain.gain.value).toBe(0);
+    expect(masterGain.gain.cancelAndHoldAtTime).toHaveBeenCalledWith(2);
+    expect(masterGain.gain.linearRampToValueAtTime).toHaveBeenLastCalledWith(0, 2.025);
+    expect(masterGain.gain.setValueAtTime).toHaveBeenLastCalledWith(0, 2.025);
+    expect(masterGain.disconnect).not.toHaveBeenCalled();
+
+    jest.advanceTimersByTime(45);
+    expect(masterGain.disconnect).toHaveBeenCalledTimes(1);
   });
 
-  test('unmuting while music is playing restores music gain', () => {
+  test('unmuting reconnects masterGain and smoothly ramps gain back to 1', () => {
     sound.startAmbientMusic();
-    const musicGain = mockGain();
+    const masterGain = createdGains[0];
 
     mockAudioCtx.currentTime = 2;
     sound.setSoundEnabled(false);
-    expect(musicGain.gain.value).toBe(0);
+    jest.advanceTimersByTime(45);
+    expect(masterGain.disconnect).toHaveBeenCalledTimes(1);
 
     mockAudioCtx.currentTime = 4;
     sound.setSoundEnabled(true);
 
     expect(sound.isSoundEnabled()).toBe(true);
     expect(sound.isAmbientMusicPlaying()).toBe(true);
-    expect(musicGain.gain.cancelScheduledValues).toHaveBeenCalledWith(4);
-    expect(musicGain.gain.setValueAtTime).toHaveBeenLastCalledWith(0, 4);
-    expect(musicGain.gain.linearRampToValueAtTime).toHaveBeenLastCalledWith(0.28, 4.15);
-    expect(musicGain.gain.value).toBe(0.28);
+    expect(masterGain.connect).toHaveBeenCalledTimes(2);
+    expect(masterGain.gain.cancelAndHoldAtTime).toHaveBeenLastCalledWith(4);
+    expect(masterGain.gain.linearRampToValueAtTime).toHaveBeenLastCalledWith(1, 4.08);
+    expect(masterGain.gain.value).toBe(1);
   });
 
-  test('starting ambient music while muted keeps music gain at 0', () => {
+  test('rapid mute then unmute cancels pending disconnect', () => {
+    sound.startAmbientMusic();
+    const masterGain = createdGains[0];
+
+    sound.setSoundEnabled(false);
+    jest.advanceTimersByTime(15);
+    sound.setSoundEnabled(true);
+    jest.advanceTimersByTime(100);
+
+    expect(masterGain.disconnect).not.toHaveBeenCalled();
+    expect(masterGain.gain.value).toBe(1);
+  });
+
+  test('starting ambient music while muted keeps masterGain disconnected at 0', () => {
     sound.setSoundEnabled(false);
     expect(sound.startAmbientMusic()).toBe(true);
     expect(sound.isAmbientMusicPlaying()).toBe(true);
 
-    const musicGain = mockGain();
-    expect(musicGain.gain.setValueAtTime).toHaveBeenCalledWith(0, 0);
-    expect(musicGain.gain.linearRampToValueAtTime).not.toHaveBeenCalled();
+    const masterGain = createdGains[0];
+    const musicGain = createdGains[1];
+    expect(masterGain.gain.value).toBe(0);
+    expect(masterGain.connect).not.toHaveBeenCalled();
+    expect(musicGain.connect).toHaveBeenCalledWith(masterGain);
+
+    sound.setSoundEnabled(true);
+    expect(masterGain.connect).toHaveBeenCalledWith(mockAudioCtx.destination);
+    expect(masterGain.gain.value).toBe(1);
   });
 
-  test('stopping ambient music while muted does not call exponentialRampToValueAtTime', () => {
+  test('muting while AudioContext is suspended immediately zeros and disconnects masterGain', () => {
+    sound.startAmbientMusic();
+    const masterGain = createdGains[0];
+    mockAudioCtx.state = 'suspended';
+
     sound.setSoundEnabled(false);
-    sound.startAmbientMusic();
-    const musicGain = mockGain();
 
-    sound.stopAmbientMusic();
-
-    expect(sound.isAmbientMusicPlaying()).toBe(false);
-    expect(musicGain.gain.exponentialRampToValueAtTime).not.toHaveBeenCalled();
-    expect(musicGain.gain.setValueAtTime).toHaveBeenLastCalledWith(0, 0);
+    expect(masterGain.gain.value).toBe(0);
+    expect(masterGain.disconnect).toHaveBeenCalledTimes(1);
   });
 
-  test('stopping ambient music while audible fades out smoothly', () => {
+  test('stopping ambient music fades out musicGain without disconnecting masterGain', () => {
     sound.startAmbientMusic();
-    const musicGain = mockGain();
+    const masterGain = createdGains[0];
+    const musicGain = createdGains[1];
 
     mockAudioCtx.currentTime = 3;
     sound.stopAmbientMusic();
 
     expect(sound.isAmbientMusicPlaying()).toBe(false);
-    expect(musicGain.gain.cancelScheduledValues).toHaveBeenCalledWith(3);
     expect(musicGain.gain.exponentialRampToValueAtTime).toHaveBeenCalledWith(0.0001, 3.6);
+    expect(masterGain.disconnect).not.toHaveBeenCalled();
   });
 });

@@ -1,5 +1,8 @@
 // Synthesized Web Audio FX + Ambient Futuristic Soundscape (zero external audio files)
 let audioCtx = null;
+let masterGain = null;
+let masterConnected = false;
+let muteDisconnectTimer = null;
 let soundEnabled = true;
 
 // Ambient background music engine state
@@ -31,22 +34,85 @@ const getAudioContext = () => {
   return audioCtx;
 };
 
+const cancelAudioParamAutomation = (param, now) => {
+  const currentValue = param.value;
+  if (typeof param.cancelAndHoldAtTime === 'function') {
+    param.cancelAndHoldAtTime(now);
+  } else {
+    param.cancelScheduledValues(now);
+    param.setValueAtTime(currentValue, now);
+  }
+};
+
+const clearMuteDisconnectTimer = () => {
+  if (muteDisconnectTimer) {
+    clearTimeout(muteDisconnectTimer);
+    muteDisconnectTimer = null;
+  }
+};
+
+const ensureMasterGain = (ctx) => {
+  if (!masterGain) {
+    masterGain = ctx.createGain();
+    masterGain.gain.value = soundEnabled ? 1 : 0;
+    masterConnected = false;
+  }
+  if (soundEnabled && !masterConnected) {
+    masterGain.connect(ctx.destination);
+    masterConnected = true;
+  }
+  return masterGain;
+};
+
+const disconnectMasterGain = () => {
+  if (!masterGain || !masterConnected) return;
+  try {
+    masterGain.disconnect();
+  } catch {
+    // ignore
+  }
+  masterConnected = false;
+};
+
 export const isSoundEnabled = () => soundEnabled;
 
 export const setSoundEnabled = (enabled) => {
   soundEnabled = enabled;
-  if (audioCtx && musicGain) {
-    try {
-      const now = audioCtx.currentTime;
-      const currentValue = musicGain.gain.value;
-      musicGain.gain.cancelScheduledValues(now);
-      musicGain.gain.setValueAtTime(currentValue, now);
-      musicGain.gain.linearRampToValueAtTime(
-        enabled ? MUSIC_VOLUME : 0,
-        now + (enabled ? 0.15 : 0.08)
-      );
-    } catch {
-      // ignore
+  clearMuteDisconnectTimer();
+
+  if (!audioCtx || !masterGain) return;
+
+  try {
+    const now = audioCtx.currentTime;
+    if (enabled) {
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      if (!masterConnected) {
+        masterGain.connect(audioCtx.destination);
+        masterConnected = true;
+      }
+      cancelAudioParamAutomation(masterGain.gain, now);
+      masterGain.gain.linearRampToValueAtTime(1, now + 0.08);
+    } else if (audioCtx.state === 'running') {
+      cancelAudioParamAutomation(masterGain.gain, now);
+      masterGain.gain.linearRampToValueAtTime(0, now + 0.025);
+      masterGain.gain.setValueAtTime(0, now + 0.025);
+      muteDisconnectTimer = setTimeout(() => {
+        muteDisconnectTimer = null;
+        if (!soundEnabled && masterGain) {
+          disconnectMasterGain();
+        }
+      }, 40);
+    } else {
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(0, now);
+      masterGain.gain.value = 0;
+      disconnectMasterGain();
+    }
+  } catch {
+    if (!enabled) {
+      disconnectMasterGain();
     }
   }
 };
@@ -109,14 +175,11 @@ export const startAmbientMusic = () => {
     const ctx = getAudioContext();
     if (!ctx) return false;
 
+    const master = ensureMasterGain(ctx);
     musicGain = ctx.createGain();
-    if (soundEnabled) {
-      musicGain.gain.setValueAtTime(0.0001, ctx.currentTime);
-      musicGain.gain.linearRampToValueAtTime(MUSIC_VOLUME, ctx.currentTime + 1.5);
-    } else {
-      musicGain.gain.setValueAtTime(0, ctx.currentTime);
-    }
-    musicGain.connect(ctx.destination);
+    musicGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    musicGain.gain.linearRampToValueAtTime(MUSIC_VOLUME, ctx.currentTime + 1.5);
+    musicGain.connect(master);
 
     musicPlaying = true;
     chordStep = 0;
@@ -185,7 +248,7 @@ export const playHoverSound = () => {
     gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.04);
 
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(ensureMasterGain(ctx));
 
     osc.start();
     osc.stop(ctx.currentTime + 0.04);
@@ -210,7 +273,7 @@ export const playClickSound = () => {
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
 
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(ensureMasterGain(ctx));
 
     osc.start();
     osc.stop(ctx.currentTime + 0.08);
@@ -236,7 +299,7 @@ export const playSuccessSound = () => {
       gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.06 + 0.2);
 
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(ensureMasterGain(ctx));
 
       osc.start(ctx.currentTime + idx * 0.06);
       osc.stop(ctx.currentTime + idx * 0.06 + 0.25);
