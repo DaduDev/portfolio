@@ -163,7 +163,7 @@ const CommandPalette = ({
       {
         id: 'toggle-sound',
         group: 'Preferences',
-        label: soundOn ? 'Mute Tactile UI Audio' : 'Enable Tactile UI Audio',
+        label: soundOn ? 'Mute All Audio' : 'Unmute All Audio',
         shortcut: soundOn ? 'On' : 'Off',
         icon: soundOn ? VolumeX : Volume2,
         run: () => {

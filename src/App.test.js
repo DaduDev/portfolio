@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 
@@ -27,4 +27,27 @@ test('renders flagship systems, past projects, profile image, and credentials', 
   expect(avatar).toHaveAttribute('src', '/Screenshot%20(18).png');
 
   expect(screen.getByText(/Claude Certified Architect/i)).toBeInTheDocument();
+});
+
+test('keeps both play and mute/unmute buttons and toggles their states independently', () => {
+  render(
+    <MemoryRouter>
+      <App />
+    </MemoryRouter>
+  );
+
+  const playButton = screen.getByRole('button', { name: /Play Ambient Music/i });
+  const muteButton = screen.getByRole('button', { name: /Mute Audio/i });
+
+  expect(playButton).toBeInTheDocument();
+  expect(muteButton).toBeInTheDocument();
+
+  // Clicking mute toggles audio mute state without hiding play button
+  fireEvent.click(muteButton);
+  expect(screen.getByRole('button', { name: /Unmute Audio/i })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /Play Ambient Music/i })).toBeInTheDocument();
+
+  // Clicking unmute restores audio on state
+  fireEvent.click(screen.getByRole('button', { name: /Unmute Audio/i }));
+  expect(screen.getByRole('button', { name: /Mute Audio/i })).toBeInTheDocument();
 });

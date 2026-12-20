@@ -49,7 +49,11 @@ const App = () => {
   // Auto-start subtle futuristic ambient music on first user gesture unless explicitly paused
   useEffect(() => {
     const unlockAndStartMusic = (e) => {
-      if (e.target && typeof e.target.closest === 'function' && e.target.closest('[data-music-toggle="true"]')) {
+      if (
+        e.target &&
+        typeof e.target.closest === 'function' &&
+        e.target.closest('[data-music-toggle="true"], [data-sound-toggle="true"]')
+      ) {
         return;
       }
       if (userPausedMusicRef.current || isAmbientMusicPlaying()) return;
@@ -99,13 +103,11 @@ const App = () => {
   }, []);
 
   const toggleSound = useCallback(() => {
-    setSoundOn((prev) => {
-      const next = !prev;
-      setSoundEnabled(next);
-      if (next) playClickSound();
-      return next;
-    });
-  }, []);
+    const next = !soundOn;
+    setSoundOn(next);
+    setSoundEnabled(next);
+    if (next) playClickSound();
+  }, [soundOn]);
 
   const toggleMusic = useCallback((e) => {
     if (e) e.stopPropagation();

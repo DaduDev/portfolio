@@ -114,7 +114,7 @@ const Navbar = ({
                 : 'border-zinc-200 dark:border-white/[0.08] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
             }`}
           >
-            <Music size={12} className={musicPlaying ? 'animate-pulse' : ''} />
+            <Music size={12} className={musicPlaying && soundOn ? 'animate-pulse' : ''} />
             <span className="hidden sm:inline">{musicPlaying ? 'BGM' : 'Play'}</span>
           </button>
 
@@ -132,11 +132,12 @@ const Navbar = ({
             <span>K</span>
           </button>
 
-          {/* Tactile Sound FX Toggle */}
+          {/* Audio Mute / Unmute Toggle */}
           <button
+            data-sound-toggle="true"
             onClick={onToggleSound}
-            aria-label={soundOn ? 'Mute UI Audio' : 'Unmute UI Audio'}
-            title={soundOn ? 'UI Click Audio: On' : 'UI Click Audio: Off'}
+            aria-label={soundOn ? 'Mute Audio' : 'Unmute Audio'}
+            title={soundOn ? 'Audio: On (Click to Mute)' : 'Audio: Muted (Click to Unmute)'}
             className="p-1.5 rounded-full text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/[0.06] transition-colors"
           >
             {soundOn ? <Volume2 size={15} /> : <VolumeX size={15} />}

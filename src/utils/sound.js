@@ -3,6 +3,7 @@ let audioCtx = null;
 let soundEnabled = true;
 
 // Ambient background music engine state
+const MUSIC_VOLUME = 0.28;
 let musicGain = null;
 let musicPlaying = false;
 let musicTimer = null;
@@ -34,6 +35,20 @@ export const isSoundEnabled = () => soundEnabled;
 
 export const setSoundEnabled = (enabled) => {
   soundEnabled = enabled;
+  if (audioCtx && musicGain) {
+    try {
+      const now = audioCtx.currentTime;
+      const currentValue = musicGain.gain.value;
+      musicGain.gain.cancelScheduledValues(now);
+      musicGain.gain.setValueAtTime(currentValue, now);
+      musicGain.gain.linearRampToValueAtTime(
+        enabled ? MUSIC_VOLUME : 0,
+        now + (enabled ? 0.15 : 0.08)
+      );
+    } catch {
+      // ignore
+    }
+  }
 };
 
 export const isAmbientMusicPlaying = () => musicPlaying;
@@ -95,8 +110,12 @@ export const startAmbientMusic = () => {
     if (!ctx) return false;
 
     musicGain = ctx.createGain();
-    musicGain.gain.setValueAtTime(0.0001, ctx.currentTime);
-    musicGain.gain.linearRampToValueAtTime(0.28, ctx.currentTime + 1.5);
+    if (soundEnabled) {
+      musicGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      musicGain.gain.linearRampToValueAtTime(MUSIC_VOLUME, ctx.currentTime + 1.5);
+    } else {
+      musicGain.gain.setValueAtTime(0, ctx.currentTime);
+    }
     musicGain.connect(ctx.destination);
 
     musicPlaying = true;
@@ -127,9 +146,14 @@ export const stopAmbientMusic = () => {
   try {
     if (audioCtx && musicGain) {
       const now = audioCtx.currentTime;
+      const currentValue = musicGain.gain.value;
       musicGain.gain.cancelScheduledValues(now);
-      musicGain.gain.setValueAtTime(musicGain.gain.value, now);
-      musicGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+      if (currentValue > 0.0001) {
+        musicGain.gain.setValueAtTime(currentValue, now);
+        musicGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+      } else {
+        musicGain.gain.setValueAtTime(0, now);
+      }
       const oldGain = musicGain;
       musicGain = null;
       setTimeout(() => {
